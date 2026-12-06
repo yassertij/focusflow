@@ -1,0 +1,35 @@
+appId: com.focusflow.app
+productName: FocusFlow
+copyright: Copyright © 2026 FocusFlow
+directories:
+  output: release
+  buildResources: resources
+files:
+  - out/**
+  - package.json
+  - '!**/*.map'
+extraResources:
+  - from: resources/icon.png
+    to: icon.png
+  - from: resources/tray.png
+    to: tray.png
+  - from: resources/ff-media.exe
+    to: ff-media.exe
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  icon: resources/icon.ico
+  executableName: FocusFlow
+  legalTrademarks: FocusFlow
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: FocusFlow
+  installerIcon: resources/icon.ico
+  uninstallerIcon: resources/icon.ico
+  deleteAppDataOnUninstall: false
+  artifactName: FocusFlow-Setup-${version}.${ext}
